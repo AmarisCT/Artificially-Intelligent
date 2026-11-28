@@ -21,6 +21,7 @@
 <meta name="description" content="Explore independent research on artificial intelligence, human consciousness, neuroscience, philosophy of mind, memory, digital identity, and culture.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="accounts/accounts.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&display=swap">
 <style>
 /* Layout concept: a reading-room instrument. One continuous dark ground, a living concept network as the single bold moment on the homepage,
@@ -1036,6 +1037,7 @@ function renderReader(el,a){
     </aside></div></div>`;
   if(S.focusPara!=null){const fp=S.focusPara;S.focusPara=null;setTimeout(()=>{const pe=$$("#prose p")[fp];if(pe){pe.classList.add("hl");pe.scrollIntoView({block:"center"})}},90)}
   markRead(a.slug);
+  if(window.AIAccount)AIAccount.decorateReader(a.slug);
   // reading progress
   const bar=$("#progress"),fill=$("i",bar);bar.hidden=false;
   const art=$("article",el);
@@ -1699,7 +1701,7 @@ function markNavGroups(){$$(".ng").forEach(g=>g.classList.toggle("cur",!!$('[ari
 /* ================= PARTICIPATE + INSTITUTE EXTRAS ================= */
 const DESK={items:[],last:null};
 (function(){try{const j=localStorage.getItem("ai_desk_v1");if(j){const o=JSON.parse(j);if(Array.isArray(o.items))DESK.items=o.items.filter(x=>x&&typeof x.k==="string");DESK.last=typeof o.last==="string"?o.last:null}}catch(e){}})();
-const deskSave=()=>{try{localStorage.setItem("ai_desk_v1",JSON.stringify({items:DESK.items,last:DESK.last}))}catch(e){}};
+const deskSave=()=>{try{localStorage.setItem("ai_desk_v1",JSON.stringify({items:DESK.items,last:DESK.last}))}catch(e){}if(window.AIAccount)AIAccount.pushDesk()};
 const deskHas=k=>DESK.items.some(x=>x.k===k);
 function deskToggle(k){const i=DESK.items.findIndex(x=>x.k===k);if(i>=0)DESK.items.splice(i,1);else DESK.items.push({k,note:"",coll:"",t:Date.now()});deskSave()}
 const saveBtn=k=>`<button class="chip pill-save" data-save="${esc(k)}" aria-pressed="${deskHas(k)}">${deskHas(k)?"Saved to Reading Desk":"Save to Reading Desk"}</button>`;
@@ -1827,3 +1829,4 @@ Object.assign(TITLES,{desk:"Reading Desk",living:"Living Archive",notes:"Field N
 /* boot */
 refreshDev();rebuildIndex();placeArticles();route();loadManifest();
 </script>
+<script src="accounts/accounts.js"></script>

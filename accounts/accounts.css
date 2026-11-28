@@ -1,0 +1,29 @@
+.nav button.ext{background:transparent;font:inherit;font-size:.88rem;cursor:pointer}
+.nav button.ext:hover{border-color:var(--mint);color:var(--ink)}
+.acct{max-width:34rem;padding-bottom:80px}
+.acct .tabs{display:flex;gap:8px;margin:0 0 18px}
+.acct form{display:flex;flex-direction:column;gap:14px}
+.acct label{display:flex;flex-direction:column;gap:6px;font-size:.9rem;color:var(--silver)}
+.acct input[type=email],.acct input[type=password]{background:var(--panel);border:1px solid var(--line-strong);color:var(--ink);padding:12px 14px;font:inherit;border-radius:3px}
+.acct label.check{flex-direction:row;gap:10px;align-items:flex-start;line-height:1.45}
+.acct label.check input{margin-top:4px}
+.acct .msg{min-height:1.4em;font-size:.92rem}
+.acct .msg.err{color:#f0a9a0}.acct .msg.ok{color:var(--mint)}
+.acct .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.acct .linkbtn{background:none;border:0;color:var(--silver);text-decoration:underline;font:inherit;font-size:.88rem;cursor:pointer;padding:0}
+.acct .nlist{display:flex;flex-direction:column;gap:12px;margin-top:12px}
+.acct .nitem{border-left:2px solid var(--mint);padding:4px 0 4px 14px}
+.acct .nitem q{display:block;color:var(--muted);font-size:.85rem;margin-bottom:4px;quotes:none}
+.acct .nitem p{margin:0;white-space:pre-wrap}
+.an{margin:-6px 0 18px;display:flex;flex-direction:column;gap:8px;font-family:var(--sans,inherit)}
+.an-add{align-self:flex-start;background:transparent;border:1px solid var(--line-strong);color:var(--muted);font:inherit;font-size:.78rem;padding:3px 10px;border-radius:99px;cursor:pointer;opacity:.7}
+.an-add:hover,.an-add:focus-visible{opacity:1;border-color:var(--mint);color:var(--ink)}
+.an-note{border-left:2px solid var(--mint);background:var(--mint-dim);padding:10px 14px;border-radius:0 3px 3px 0;font-size:.95rem;line-height:1.5}
+.an-note p{margin:0;white-space:pre-wrap}
+.an-note .an-act{margin-top:6px;display:flex;gap:12px}
+.an-note .an-act button{background:none;border:0;color:var(--muted);font:inherit;font-size:.8rem;cursor:pointer;padding:0;text-decoration:underline}
+.an-note small{display:block;color:var(--muted);margin-top:4px}
+.an-edit{display:flex;flex-direction:column;gap:8px}
+.an-edit textarea{background:var(--panel);border:1px solid var(--line-strong);color:var(--ink);padding:10px 12px;font:inherit;font-size:.95rem;min-height:84px;border-radius:3px;resize:vertical}
+.an-hint{font-size:.84rem;color:var(--muted);margin:0 0 22px}
+#prose p.has-note{box-shadow:-10px 0 0 -8px var(--mint)}
