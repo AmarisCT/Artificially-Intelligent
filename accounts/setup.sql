@@ -56,6 +56,11 @@ end $$;
 revoke all on function public.delete_my_account() from public, anon;
 grant execute on function public.delete_my_account() to authenticated;
 
+-- 5. Table permissions: signed-in readers only (visitors who are not signed in get no access).
+grant select, update on public.profiles to authenticated;
+grant select, insert, update, delete on public.desk to authenticated;
+grant select, insert, update, delete on public.annotations to authenticated;
+
 -- Newsletter list (confirmed emails that opted in). Run this whenever you want to export it:
 --   select u.email from public.profiles p join auth.users u on u.id = p.id
 --   where p.newsletter and u.email_confirmed_at is not null;
