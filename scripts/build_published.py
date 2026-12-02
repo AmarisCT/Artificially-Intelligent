@@ -224,7 +224,7 @@ def make():
     (OUTPUT / "manifest.json").write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     urls = [SITE, SITE + "intelligence-index/", SITE + "interactives/consciousness-map.html",
             SITE + "research/published/", SITE + "research-atlas/", SITE + "theory-chamber/", SITE + "theory-grid/", SITE + "museum/", SITE + "unanswered-archive/", SITE + "research-observatory/", SITE + "search/", SITE + "inquiry-engine/", SITE + "lexicon/",
-            SITE + "guides/", SITE + "guides/what-ai-remembers-about-you/", SITE + "guides/griefbots/"] + [x["url"] for x in articles]
+            SITE + "guides/", SITE + "guides/what-ai-remembers-about-you/", SITE + "guides/griefbots/", SITE + "guides/ai-companions/"] + [x["url"] for x in articles]
     li_urls = ROOT / "learning-institute" / "data" / "sitemap-urls.json"
     if li_urls.exists():
         # published Learning Institute pages only (the list is written from the published courses; planned courses are never in it)

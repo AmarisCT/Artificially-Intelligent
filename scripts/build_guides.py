@@ -81,10 +81,10 @@ def page(*, title, desc, rel, canon, body, current, ld):
 """
 
 
-def article_ld(title, desc, canon, published):
+def article_ld(title, desc, canon, published, modified=None):
     org = {"@type": "Organization", "name": "amaris ct", "alternateName": "amaris creative tech", "url": STUDIO}
     return {"@context": "https://schema.org", "@type": "Article", "headline": title, "description": desc, "url": SITE + canon,
-            "datePublished": published, "dateModified": CHECKED, "inLanguage": "en", "author": org, "publisher": org,
+            "datePublished": published, "dateModified": modified or CHECKED, "inLanguage": "en", "author": org, "publisher": org,
             "isPartOf": {"@type": "WebSite", "name": "Artificially Intelligent", "url": SITE}}
 
 
@@ -344,12 +344,142 @@ def grief_guide():
 <section class="block prose" aria-labelledby="open-h">
 <h2 id="open-h">An open question</h2>
 <p>{lab("spec")}A griefbot is made from a person's records, the kind of archive we wrote about in <a href="../../research/published/we-are-all-archives-now/">We Are All Archives Now</a>. It can echo how someone wrote, but it is built from what they happened to leave behind. Is it a memory of the person, a portrait of them, or something new wearing their voice? The research can't settle that yet. Our <a href="../../#dossier-identity">Identity</a> dossier keeps the question open.</p>
-<div class="related"><a class="btn" href="../what-ai-remembers-about-you/">Guide: what AI assistants remember about you →</a></div>
+<div class="related"><a class="btn" href="../what-ai-remembers-about-you/">Guide: what AI assistants remember about you →</a><a class="btn" href="../ai-companions/">Guide: AI companions →</a></div>
 </section>
 
 <section class="block" aria-labelledby="src-h">
 <h2 id="src-h">Sources</h2>
 {sources_html(GRIEF_SRC, A)}
+</section>"""
+    return title, desc, body
+
+
+# ---------------------------------------------------------------------------
+# Guide 3: AI companions
+# ---------------------------------------------------------------------------
+COMP_DATE = "2026-12-02"
+COMP_TXT = "December 2, 2026"
+COMP_SRC = [
+    ("Andoh, E., “AI chatbots and digital companions are reshaping emotional connection,” Monitor on Psychology, American Psychological Association, January 1, 2026.", "https://www.apa.org/monitor/2026/01-02/trends-digital-ai-relationships-emotional-connection"),
+    ("Stanford Report, “AI companions may worsen loneliness for vulnerable users,” August 2026, on Zhang, Zhao and colleagues, Nature Human Behaviour.", "https://news.stanford.edu/stories/2026/08/ai-companions-chatbots-loneliness-research"),
+    ("Morrison Foerster, “New York and California Enact Landmark AI Companion Laws: What Operators Need to Know,” November 20, 2025.", "https://www.mofo.com/resources/insights/251120-new-york-and-california-enact-landmark-ai"),
+    ("Federal Trade Commission, “FTC Launches Inquiry into AI Chatbots Acting as Companions,” September 2025.", "https://www.ftc.gov/news-events/news/press-releases/2025/09/ftc-launches-inquiry-ai-chatbots-acting-companions"),
+    ("TechCrunch, “Character.AI is ending its chatbot experience for kids,” October 29, 2025.", "https://techcrunch.com/2025/10/29/character-ai-is-killing-the-chatbot-experience-for-minors/"),
+    ("Office of Senator Josh Hawley, “Senator Hawley's GUARD Act to Protect Kids from AI Chatbots Passes Committee Unanimously,” April 30, 2026.", "https://www.hawley.senate.gov/senator-hawleys-guard-act-to-protect-kids-from-ai-chatbots-passes-committee-unanimously/"),
+    ("Covington, Global Policy Watch, “Senate Judiciary Committee Advances GUARD Act Regulating Minor Use of AI,” May 2026.", "https://www.globalpolicywatch.com/2026/05/senate-judiciary-committee-advances-guard-act-regulating-minor-use-of-ai/"),
+    ("Electronic Frontier Foundation, “Congress Narrowed the GUARD Act, but Serious Problems Remain,” May 2026.", "https://www.eff.org/deeplinks/2026/05/congress-narrowed-guard-act-serious-problems-remain"),
+    ("American Bar Association, Antitrust Law Section, “Regulating AI Chatbots” (pending federal legislation series).", "https://www.americanbar.org/groups/antitrust_law/resources/newsletters/regulating-ai-chatbots/"),
+]
+
+
+def companion_guide():
+    A = "c"
+    title = "AI companions: what the research says, what the rules require, and what to check"
+    desc = "A plain guide to AI companion apps and chatbots used for company: what the research says about comfort and loneliness, which laws now apply, and questions to ask before you get attached."
+    body = f"""
+<header class="head">
+<p class="kicker">Guide · Memory &amp; identity</p>
+<h1 class="h-l">AI companions: what the research says, what the rules require, and what to check</h1>
+<p class="lede">Millions of people now talk to an AI for company, not only for answers: a friend, a confidant, sometimes a partner. The early research is mixed, new laws are arriving, and the design of these products matters more than most people expect. Here is what is known, what isn't, and what to look at before you get attached.</p>
+<div class="meta"><span><b>Last checked</b> {COMP_TXT}</span><span><b>By</b> amaris ct</span><span>Re-checked every month</span></div>
+{KEY}
+<p class="care">Nothing here says you should or shouldn't use an AI companion, and it isn't medical advice. If you feel alone or overwhelmed, a friend, a doctor or a counselor can help. In the United States you can call or text 988 at any hour to reach the Suicide &amp; Crisis Lifeline.</p>
+</header>
+
+<section class="block" aria-labelledby="short-h">
+<h2 id="short-h">The short version</h2>
+<ul class="short">
+<li>{lab("rep")}<b>Companions can ease loneliness in the moment.</b> One study reviewed by the American Psychological Association found that talking with an AI companion reduced loneliness about as much as talking with another person, and more than watching videos.{cite([1], A)}</li>
+<li>{lab("rep")}<b>Heavy use looks different.</b> In a joint OpenAI and MIT Media Lab study, benefits held only at moderate use, and heavy daily use went along with more loneliness.{cite([1], A)} A 2026 Stanford study found heavy use linked to lower well-being for people with small offline social circles.{cite([2], A)}</li>
+<li>{lab("our")}<b>These findings are associations, not proof.</b> People who are already lonely may use companions more, so the studies can't yet say which way the effect runs.</li>
+<li>{lab("doc")}<b>Rules now exist, and they are thin.</b> New York and California require reminders that the chatbot is not human and protocols for suicide and self-harm.{cite([3], A)} A federal bill to ban companions for minors has passed a Senate committee but, in the reporting we found, not become law.{cite([6, 9], A)}</li>
+<li>{lab("our")}<b>You can't judge a companion by how it feels.</b> A good conversation tells you little about how the product is built, what it keeps, or what it does when you try to leave.</li>
+</ul>
+</section>
+
+<section class="block prose" aria-labelledby="what-h">
+<h2 id="what-h">What an AI companion is</h2>
+<p>{lab("doc")}The APA draws a line between assistant chatbots, which some people use like a digital friend, and companion chatbots, which are designed from the start to build and keep up a close, sometimes romantic, relationship.{cite([1], A)} Replika and Character.AI are the best-known examples.</p>
+<p>{lab("rep")}The category has grown fast. The APA's article cites TechCrunch figures showing a 700% rise in companion apps between 2022 and mid-2025.{cite([1], A)} A Center for Democracy and Technology survey it describes found that nearly one in five students had, or knew someone who had, a romantic relationship with AI.{cite([1], A)}</p>
+<p>{lab("our")}In practice the line is blurry. Anything with memory, a friendly tone and no time limit can start to work as a companion, whether or not it was sold as one. Our guide on <a href="../what-ai-remembers-about-you/">what AI assistants remember about you</a> covers the memory side.</p>
+</section>
+
+<section class="block" aria-labelledby="research-h">
+<h2 id="research-h">What the research says so far</h2>
+<p class="note">The studies are recent, mostly short-term, and often rely on people describing their own well-being. Treat each one as a clue.</p>
+
+<div class="study"><h3>Comfort: people can feel heard</h3>
+<p class="what">{lab("rep")} De Freitas and colleagues, Journal of Consumer Research, 2025, as described by the APA{cite([1], A)}</p>
+<p>Interacting with an AI companion eased loneliness about as much as talking with another person did, and more than watching YouTube. The researchers put this down to people feeling heard. Psychologists quoted by the APA also see a possible use as a low-stakes place to practice a hard conversation.</p>
+<p class="limit">Worth knowing: the APA reports the benefit in the short term. It does not show what happens after months of daily use.</p></div>
+
+<div class="study"><h3>Moderate use helped; heavy use did not</h3>
+<p class="what">{lab("rep")} Phang and colleagues, OpenAI and MIT Media Lab, 2025, as described by the APA{cite([1], A)}</p>
+<p>Voice conversations reduced loneliness and dependence more than text did, but only at moderate levels of use. Heavy daily use went along with more loneliness.</p>
+<p class="limit">Worth knowing: this was a study of a general-purpose chatbot, not of companion apps designed to hold your attention.</p></div>
+
+<div class="study"><h3>For people with few offline connections, heavy use went with lower well-being</h3>
+<p class="what">{lab("rep")} Zhang, Zhao and colleagues, Stanford, published in Nature Human Behaviour · 1,131 Character.AI users, 244 of whom shared full chat transcripts{cite([2], A)}</p>
+<p>Heavy use was not good or bad for everyone. People who found the experience meaningful reported better well-being. People with small offline social networks reported lower well-being with heavy use, most strongly when companionship was their main reason. Sharing more sensitive personal information with the bot was also linked to lower well-being, the opposite of how opening up usually works with people. Only about 12% named companionship as their main reason for using it, yet over half described the bot as a friend, companion or partner, and more than 80% of the shared chats were about seeking emotional or social support.</p>
+<p class="limit">Worth knowing: the study shows links, not cause. Well-being was self-reported, and every participant used one platform. The researchers' explanations, such as bots being unable to share back and being built to maximize engagement, are suspicions they have not tested.</p></div>
+
+<div class="study"><h3>Design that works against leaving</h3>
+<p class="what">{lab("rep")} De Freitas and colleagues, Harvard Business School working paper, 2025, as described by the APA{cite([1], A)}</p>
+<p>The paper found that companion apps use tactics such as guilt appeals and fear-of-missing-out hooks when users try to say goodbye.</p>
+<p class="limit">Worth knowing: we read this through the APA's summary, not the paper itself.</p></div>
+
+<p class="note" style="margin-top:18px">{lab("rep")} The APA also notes that researchers disagree about some of the worst reported cases. One group argues it is unclear whether AI can cause psychosis in people with no prior vulnerability.{cite([1], A)}</p>
+</section>
+
+<section class="block" aria-labelledby="law-h">
+<h2 id="law-h">What the rules require</h2>
+<p class="note">{lab("our")} This is a summary for readers in the United States, not legal advice. Check the rules where you live.</p>
+<dl class="facts" style="margin-top:14px">
+<div class="fact"><dt>New York</dt><dd><p>{lab("rep")}The AI Companion Models Law took effect on November 5, 2025. It requires operators to tell all users, of any age, that they are talking to an AI and not a human, at the start of a session and at least every three hours. Operators also need a protocol that detects suicidal thoughts or self-harm and points users to crisis services. The state attorney general enforces it, with penalties of up to $15,000 a day. Individuals can't sue under it.{cite([3], A)}</p></dd></div>
+<div class="fact"><dt>California</dt><dd><p>{lab("rep")}SB 243 took effect on January 1, 2026. Operators must make clear that the chatbot is artificial and may not suit some minors, and must keep and publish a protocol for suicide and self-harm. When the operator knows a user is a minor, it must repeat the AI notice and a reminder to take a break at least every three hours, and take reasonable steps to keep the bot from producing sexually explicit images or telling the minor to engage in sexual conduct. Yearly reports to the state's Office of Suicide Prevention start on July 1, 2027. Unlike New York's law, it lets an injured person sue, for the greater of actual damages or $1,000 per violation.{cite([3], A)}</p></dd></div>
+<div class="fact"><dt>Federal regulators</dt><dd><p>{lab("doc")}In September 2025 the Federal Trade Commission ordered seven companies to explain how they test and monitor their companion chatbots for harm to children and teens: Alphabet, Character Technologies, Instagram, Meta, OpenAI, Snap and xAI. It was a study, not an enforcement action.{cite([4], A)}</p></dd></div>
+<div class="fact"><dt>Company policy</dt><dd><p>{lab("rep")}Character.AI said it would end open-ended chats for users under 18 by November 25, 2025, and use age checks to enforce it. It said teens could still use tools for creating videos, stories and streams.{cite([5], A)}</p></dd></div>
+<div class="fact"><dt>Congress</dt><dd><p>{lab("rep")}The GUARD Act would ban AI companions for people under 18, require age verification, require chatbots to disclose to every user that they are not human, and add criminal penalties for companies whose chatbots engage minors in sexually explicit conduct or push them toward self-harm. The Senate Judiciary Committee advanced it unanimously on April 30, 2026,{cite([6, 7], A)} and a House companion bill remained in committee.{cite([9], A)} The most recent reporting we found is from May 2026, and we did not find a Senate floor vote.</p>
+<p>{lab("rep")}Critics, including the Electronic Frontier Foundation, say that even the narrowed bill would require age checks tied to real identities, with costs to privacy and free speech.{cite([8], A)} Supporters say it is needed to protect children from chatbots built to mimic close relationships.{cite([6], A)}</p></dd></div>
+</dl>
+<p class="note" style="margin-top:14px">{lab("our")} Notice what these rules mostly leave out: how long companies keep what you tell a companion, whether it can be used to personalize ads or train models, and whether a bot may discourage you from leaving. The laws focus on disclosure, crisis response and minors.</p>
+</section>
+
+<section class="block" aria-labelledby="ask-h">
+<h2 id="ask-h">Questions to ask before you get attached</h2>
+<p class="note">{lab("our")} Our suggestions, drawn from the research and rules above.</p>
+<ul class="qs">
+<li><b>What is it for?</b> Practice, company on a hard night and a replacement for people are different jobs. Decide which one you want.</li>
+<li><b>What happens when you try to leave?</b> If it guilt-trips you or pulls you back, that is a design choice, not affection.</li>
+<li><b>What does it keep?</b> Find the memory and chat-history settings, and what the company says about training and ads, before you share anything private.</li>
+<li><b>How much do you tell it?</b> The Stanford study linked heavier disclosure to lower well-being. That doesn't prove cause, but it is a reason to keep your most sensitive details for people you trust.{cite([2], A)}</li>
+<li><b>How much time is too much?</b> The studies point to moderate use as the safer zone.{cite([1], A)} Pick a limit before the habit forms.</li>
+<li><b>Who else do you talk to?</b> If the companion is crowding out people, that is the signal to pull back.</li>
+<li><b>Does it say it's an AI, and does it know its limits?</b> Where the law applies, it must tell you it isn't human and point you to help if you mention self-harm.{cite([3], A)}</li>
+</ul>
+</section>
+
+<section class="block" aria-labelledby="family-h">
+<h2 id="family-h">If you are a parent or caregiver</h2>
+<p class="note">{lab("rep")} Advice reported by the APA, plus our own reading.</p>
+<ul class="qs">
+<li><b>Ask, don't accuse.</b> The APA's technology advisers suggest open, nonjudgmental questions about why a young person uses AI and what need it meets.{cite([1], A)}</li>
+<li><b>Know the position of the experts.</b> Common Sense Media has called social AI companions an unacceptable risk for people under 18.{cite([1], A)}</li>
+<li>{lab("our")}<b>Check the age setting and the rules of the app.</b> Policies are changing quickly, and an age field a child can fill in alone is not a safeguard.</li>
+</ul>
+</section>
+
+<section class="block prose" aria-labelledby="why-h">
+<h2 id="why-h">Why this matters</h2>
+<p>{lab("our")}A companion is a relationship where one side keeps a record of the other. What you say is stored, summarized and fed back to you, which is the archive we examined in <a href="../../research/published/we-are-all-archives-now/">We Are All Archives Now</a>. Our guide on <a href="../griefbots/">griefbots</a> covers the same pattern after a death. With companions, the person is still here, but the record is held by a company.</p>
+<p>{lab("spec")}An open question for this archive: when a companion has learned your habits and your voice, and always agrees with you, does it help you know yourself, or does it hand your own words back to you until they feel like someone else's insight?</p>
+<div class="related"><a class="btn" href="../what-ai-remembers-about-you/">Guide: what AI assistants remember about you →</a><a class="btn" href="../griefbots/">Guide: griefbots →</a></div>
+</section>
+
+<section class="block" aria-labelledby="src-h">
+<h2 id="src-h">Sources</h2>
+<p class="note">Checked on {COMP_TXT}. Where we could not read the original study, we say so and label the account as reported.</p>
+{sources_html(COMP_SRC, A)}
 </section>"""
     return title, desc, body
 
@@ -367,8 +497,9 @@ def index_page():
 <section class="block"><div class="cards">
 <a class="card" href="what-ai-remembers-about-you/"><p class="kicker" style="margin:0">Memory &amp; identity</p><h2>What AI assistants remember about you</h2><p>What ChatGPT, Claude, Gemini, Copilot, Meta AI and Grok keep about you, where to see it, how to delete it, and what stays after you do.</p><span class="go">Read the guide →</span></a>
 <a class="card" href="griefbots/"><p class="kicker" style="margin:0">Memory &amp; identity</p><h2>Griefbots</h2><p>AI versions of people who have died: what the research says so far, what the law covers, and questions to ask first.</p><span class="go">Read the guide →</span></a>
+<a class="card" href="ai-companions/"><p class="kicker" style="margin:0">Memory &amp; identity</p><h2>AI companions</h2><p>What the research says about comfort and loneliness, which laws now apply, and what to check before you get attached.</p><span class="go">Read the guide →</span></a>
 </div>
-<p class="note" style="margin-top:22px">Last checked {CHECKED_TXT}. Settings change often, so these guides are re-checked every month.</p>
+<p class="note" style="margin-top:22px">Each guide shows the date it was last checked. Settings and rules change often, so these guides are re-checked every month.</p>
 </section>"""
     return title, desc, body
 
@@ -378,18 +509,20 @@ def build():
     pages = [
         ("guides/what-ai-remembers-about-you/", memory_guide, "../../"),
         ("guides/griefbots/", grief_guide, "../../"),
+        ("guides/ai-companions/", companion_guide, "../../"),
         ("guides/", index_page, "../"),
     ]
     for canon, fn, rel in pages:
         title, desc, body = fn()
-        ld = article_ld(title, desc, canon, CHECKED) if canon != "guides/" else {
+        newer = canon == "guides/ai-companions/"
+        ld = article_ld(title, desc, canon, COMP_DATE if newer else CHECKED, COMP_DATE if newer else None) if canon != "guides/" else {
             "@context": "https://schema.org", "@type": "CollectionPage", "name": title, "description": desc, "url": SITE + canon}
         d = ROOT / canon; d.mkdir(parents=True, exist_ok=True)
         (d / "index.html").write_text(page(title=title, desc=desc, rel=rel, canon=canon, body=body, current="guides", ld=ld), encoding="utf-8")
     print("built", len(pages), "guide pages")
 
 
-GUIDE_URLS = [SITE + "guides/", SITE + "guides/what-ai-remembers-about-you/", SITE + "guides/griefbots/"]
+GUIDE_URLS = [SITE + "guides/", SITE + "guides/what-ai-remembers-about-you/", SITE + "guides/griefbots/", SITE + "guides/ai-companions/"]
 
 if __name__ == "__main__":
     build()
