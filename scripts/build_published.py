@@ -17,7 +17,7 @@ import xml.etree.ElementTree as ET
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 SITE = "https://amarisct.github.io/Artificially-Intelligent/"
 # Practical guides (built by scripts/build_guides.py) linked from related essays.
-GUIDE_LINKS = {"we-are-all-archives-now": [("what-ai-remembers-about-you/", "What AI assistants remember about you"), ("griefbots/", "Griefbots and AI versions of people who have died")]}
+GUIDE_LINKS = {"we-are-all-archives-now": [("what-ai-remembers-about-you/", "What AI assistants remember about you"), ("griefbots/", "Griefbots and AI versions of people who have died"), ("ai-companions/", "AI companions: the research, the rules, and what to check")]}
 FEED = ROOT / "feed.xml"
 OUTPUT = ROOT / "research" / "published"
 CONTENT = "{http://purl.org/rss/1.0/modules/content/}"
