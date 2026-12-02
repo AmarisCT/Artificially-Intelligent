@@ -1,0 +1,6 @@
+# Takes effect when this site is served from the root of its own domain.
+# On github.io project paths, submit the sitemap in Google Search Console and Bing Webmaster Tools instead.
+User-agent: *
+Allow: /
+
+Sitemap: https://amarisct.github.io/Artificially-Intelligent/sitemap.xml

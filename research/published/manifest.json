@@ -34,6 +34,23 @@
         "identity"
       ],
       "topicSource": "editorial"
+    },
+    {
+      "id": "6f1c2a7e-3b84-4d59-9a0e-7c5d2e8b4a13",
+      "title": "Memory and the Making of the Self",
+      "url": "https://amarisct.github.io/Artificially-Intelligent/research/published/memory-and-the-making-of-the-self/",
+      "excerpt": "How memory builds the self, from Locke and the case of patient K.C. to narrative identity, and what changes when digital archives and AI hold our memories.",
+      "category": "Memory & Digital Identity",
+      "publishedAt": "2026-12-02",
+      "readingMinutes": 7,
+      "topics": [
+        "memory",
+        "identity",
+        "cognition",
+        "ai",
+        "archives"
+      ],
+      "topicSource": "editorial"
     }
   ]
 }

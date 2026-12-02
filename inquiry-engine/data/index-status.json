@@ -7,7 +7,7 @@
   "comparison": 3,
   "source": 32,
   "museum": 7,
-  "article": 2,
+  "article": 3,
   "course": 2,
   "lesson": 16
  },
@@ -15,7 +15,7 @@
   {
    "name": "Published essays",
    "active": true,
-   "records": 2,
+   "records": 3,
    "note": "Indexed"
   },
   {

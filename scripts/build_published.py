@@ -13,11 +13,23 @@ import json
 import pathlib
 import re
 import xml.etree.ElementTree as ET
+import sys
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import local_articles  # articles written in content/articles/*.md
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 SITE = "https://amarisct.github.io/Artificially-Intelligent/"
+OG_IMAGE = SITE + "og-image.png"
+RSS_URL = SITE + "feed.xml"
+STUDIO = "https://amarisct.github.io/Amaris/"
+LINKEDIN = "https://www.linkedin.com/in/jojomojojo222/"
+PUBLISHER = {"@type": "Organization", "name": "amaris ct", "alternateName": "amaris creative tech", "url": STUDIO,
+             "logo": {"@type": "ImageObject", "url": SITE + "icon-512.png"}, "sameAs": [LINKEDIN]}
+WEBSITE = {"@type": "WebSite", "name": "Artificially Intelligent", "url": SITE}
 # Practical guides (built by scripts/build_guides.py) linked from related essays.
-GUIDE_LINKS = {"we-are-all-archives-now": [("what-ai-remembers-about-you/", "What AI assistants remember about you"), ("griefbots/", "Griefbots and AI versions of people who have died"), ("ai-companions/", "AI companions: the research, the rules, and what to check")]}
+GUIDE_LINKS = {"we-are-all-archives-now": [("what-ai-remembers-about-you/", "What AI assistants remember about you"), ("griefbots/", "Griefbots and AI versions of people who have died"), ("ai-companions/", "AI companions: the research, the rules, and what to check")],
+              "memory-and-the-making-of-the-self": [("what-ai-remembers-about-you/", "What AI assistants remember about you"), ("griefbots/", "Griefbots and AI versions of people who have died"), ("ai-companions/", "AI companions: the research, the rules, and what to check")]}
 FEED = ROOT / "feed.xml"
 OUTPUT = ROOT / "research" / "published"
 CONTENT = "{http://purl.org/rss/1.0/modules/content/}"
@@ -34,7 +46,7 @@ h1{font:400 clamp(2.6rem,7vw,6rem)/1.05 Georgia,serif;letter-spacing:-.045em;mar
 .deck{max-width:800px;color:#bbc4bc;font:1.24rem/1.7 Georgia,serif}
 .meta{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:25px 0 45px}
 .article-body{max-width:790px;border-top:1px solid var(--line);padding-top:35px;color:#e0e1d8;font:1.18rem/1.85 Georgia,serif}
-.article-body p{margin:0 0 1.5em;overflow-wrap:anywhere}.article-body a{color:var(--mint)}
+.article-body p{margin:0 0 1.5em;overflow-wrap:anywhere}.article-body h2{font:400 clamp(1.5rem,3.4vw,2rem)/1.25 Georgia,serif;letter-spacing:-.02em;color:#f2f0e9;margin:2em 0 .7em}.article-body a{color:var(--mint)}
 .cards{display:grid;gap:16px;margin-top:45px}.card{display:block;padding:26px 30px;border:1px solid var(--line);text-decoration:none}
 .card:hover{border-color:var(--mint);background:#b9ffde0a}.card h2{font:400 clamp(1.6rem,4vw,2.4rem) Georgia,serif;margin:10px 0}
 .card p{color:var(--muted);max-width:790px}.links{margin-top:65px;padding-top:24px;border-top:1px solid var(--line)}
@@ -50,11 +62,72 @@ def esc(value: str) -> str:
 def slugify(title: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-")
 
-def webpage(*, title: str, description: str, url: str, root_rel: str, content: str, schema=None) -> str:
+def trim_desc(text: str, limit: int = 155) -> str:
+    """Cut a description at a word boundary so search results never end mid-word."""
+    text = " ".join(str(text or "").split())
+    if len(text) <= limit:
+        return text
+    cut = text[:limit - 1].rsplit(" ", 1)[0].rstrip(" ,;:.-")
+    return cut + "…"
+
+
+def lexicon_terms():
+    path = ROOT / "lexicon" / "data" / "concepts.json"
+    if not path.exists():
+        return []
+    return [(c["slug"], c["term"]) for c in json.loads(path.read_text(encoding="utf-8"))["items"]]
+
+def write_homepage(articles):
+    """Put a plain-HTML summary inside the homepage's <main>.
+
+    The homepage draws its sections with JavaScript, which replaces this block on load.
+    Crawlers and readers without JavaScript get real text and real links instead of an empty page.
+    """
+    idx = ROOT / "index.html"
+    t = idx.read_text(encoding="utf-8")
+    latest = sorted(articles, key=lambda x: x["date"] or "", reverse=True)
+    cards = "".join(f'<li><a href="research/published/{esc(x["slug"])}/"><b>{esc(x["title"])}</b></a> ({esc(x["category"])}). {esc(trim_desc(x["description"], 190))}</li>' for x in latest)
+    guides = [("guides/what-ai-remembers-about-you/", "What AI assistants remember about you", "What ChatGPT, Claude, Gemini, Copilot, Meta AI and Grok keep, and how to see or delete it."),
+              ("guides/griefbots/", "Griefbots: AI versions of people who have died", "What the research says, what the law covers, and questions to ask first."),
+              ("guides/ai-companions/", "AI companions: the research, the rules, and what to check", "Comfort, loneliness, new state and federal rules, and what to check before you get attached.")]
+    gl = "".join(f'<li><a href="{h}"><b>{esc(n)}</b></a>. {esc(d)}</li>' for h, n, d in guides)
+    tools = [("learning-institute/", "The Learning Institute", "Structured courses in consciousness and artificial intelligence."),
+             ("lexicon/", "Lexicon of Intelligence", "Key terms defined across philosophy, neuroscience, cognitive science and AI, with sources."),
+             ("theory-chamber/", "Theory Chamber", "Compare scientific and philosophical theories of consciousness, with sources."),
+             ("theory-grid/", "Case Grid", "One case, read through six theories of consciousness."),
+             ("museum/", "Museum of Human Memory", "Seven rooms on how people have kept and passed on knowledge."),
+             ("unanswered-archive/", "The Unanswered Archive", "Open questions, with sources and statuses."),
+             ("research-atlas/", "Research Atlas", "Concepts, essays and pathways across the archive."),
+             ("inquiry-engine/", "Inquiry Engine", "A guided pathway from any question to sources."),
+             ("search/", "Search the Archive", "One search across every published record."),
+             ("intelligence-index/", "Intelligence Index", "Search scholarly records on intelligence and consciousness."),
+             ("research-observatory/", "Research Observatory", "Scholarly publications on these topics, with sources.")]
+    tl = "".join(f'<li><a href="{h}"><b>{esc(n)}</b></a>. {esc(d)}</li>' for h, n, d in tools)
+    terms = "".join(f'<li><a href="lexicon/{esc(sl)}/">What is {esc(tm.lower())}?</a></li>' for sl, tm in lexicon_terms())
+    block = (
+        '<main id="main" tabindex="-1"><div class="view"><div class="wrap"><div class="pagehead">'
+        '<p class="kicker">Human × Machine Learning</p>'
+        '<h1 class="h-l">Artificially Intelligent: independent research on AI, consciousness, memory and digital identity</h1>'
+        '<p class="lede">An independent research archive on how artificial intelligence, human consciousness, memory and digital identity connect. '
+        'Articles list their sources, and the site labels what is finished and what is still in development.</p></div>'
+        f'<h2>Latest published research</h2><ul>{cards}</ul>'
+        f'<h2>Practical guides</h2><ul>{gl}</ul>'
+        f'<h2>Explore the archive</h2><ul>{tl}</ul>'
+        f'<h2>Key terms, defined</h2><ul>{terms}</ul>'
+        '</div></div></main>')
+    new = re.sub(r'<main id="main" tabindex="-1">.*?</main>', lambda m: block, t, count=1, flags=re.S)
+    if new != t:
+        idx.write_text(new, encoding="utf-8")
+
+def webpage(*, title: str, description: str, url: str, root_rel: str, content: str, schema=None,
+            page_title: str = "", og_type: str = "article", published: str = "") -> str:
     script = ""
     if schema is not None:
         serialized = json.dumps(schema, ensure_ascii=False).replace("<", chr(92) + "u003c")
         script = '<script type="application/ld+json">' + serialized + '</script>'
+    heading = page_title or title
+    desc = trim_desc(description)
+    art_meta = f'<meta property="article:published_time" content="{esc(published)}">' if published and og_type == "article" else ""
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -63,18 +136,28 @@ def webpage(*, title: str, description: str, url: str, root_rel: str, content: s
 <link rel="icon" href="{root_rel}favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="{root_rel}apple-touch-icon.png">
 <link rel="manifest" href="{root_rel}site.webmanifest">
+<link rel="alternate" type="application/rss+xml" title="Artificially Intelligent: published research" href="{RSS_URL}">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="index,follow">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
 <meta name="theme-color" content="#090c0b">
-<title>{esc(title)} | Artificially Intelligent</title>
-<meta name="description" content="{esc(description[:158])}">
+<title>{esc(heading)} | Artificially Intelligent</title>
+<meta name="description" content="{esc(desc)}">
 <link rel="canonical" href="{esc(url)}">
-<meta property="og:type" content="article">
+<meta property="og:type" content="{og_type}">
 <meta property="og:site_name" content="Artificially Intelligent">
-<meta property="og:title" content="{esc(title)}">
-<meta property="og:description" content="{esc(description[:158])}">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="{esc(heading)}">
+<meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{esc(url)}">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="{OG_IMAGE}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Artificially Intelligent: Human × Machine Learning">
+{art_meta}
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{esc(heading)}">
+<meta name="twitter:description" content="{esc(desc)}">
+<meta name="twitter:image" content="{OG_IMAGE}">
 {script}
 <style>{CSS}</style>
 </head>
@@ -107,6 +190,7 @@ TOPIC_PATTERNS = {
 EDITORIAL_TOPICS = {
     "2063e8d4-c3e5-4458-a5dc-24c5844bc90b": ["memory", "archives", "culture", "identity", "ai"],
     "5affe752-0d79-40e0-b8b0-c2410aa11a1b": ["consciousness", "ai", "cognition", "language", "identity"],
+    "6f1c2a7e-3b84-4d59-9a0e-7c5d2e8b4a13": ["memory", "identity", "cognition", "ai", "archives"],
 }
 
 def infer_topics(identifier: str, title: str, excerpt: str, article_html: str):
@@ -159,27 +243,54 @@ def make():
             "date_label": date_label, "category": field("category") or "Research",
             "slug": slug, "url": SITE + "research/published/" + slug + "/"
         })
+    for la in local_articles.load():
+        if la["slug"] in seen:
+            continue  # the Architect copy wins; never list an article twice
+        seen.add(la["slug"])
+        d = dt.date.fromisoformat(la["date"])
+        articles.append({
+            "title": la["title"], "description": la["description"], "id": la["id"], "body": la["body"],
+            "date": la["date"], "date_label": d.strftime("%B %d, %Y").replace(" 0", " "),
+            "category": la["category"], "slug": la["slug"], "url": SITE + "research/published/" + la["slug"] + "/",
+            "seo_title": la["seo_title"], "keywords": la["keywords"], "about": la["about"], "citations": la["citations"],
+        })
     if not articles:
         raise ValueError("No complete published articles. Preserving existing pages and sitemap.")
     OUTPUT.mkdir(parents=True, exist_ok=True)
     for article in articles:
         others = [x for x in articles if x["slug"] != article["slug"]]
         related = "".join(f'<p><a href="../{esc(x["slug"])}/">{esc(x["title"])} ↗</a></p>' for x in others[:4])
-        schema = {
+        plain = re.sub(r"<[^>]+>", " ", html.unescape(article["body"]))
+        words = len(plain.split())
+        minutes = max(1, round(words / 220))
+        article["words"], article["minutes"] = words, minutes
+        keywords = article.get("keywords") or [article["category"]]
+        graph = {
             "@context": "https://schema.org", "@type": "Article",
             "headline": article["title"], "description": article["description"],
-            "url": article["url"], "mainEntityOfPage": article["url"],
-            "publisher": {"@type": "Organization", "name": "amaris ct", "alternateName": "amaris creative tech", "url": "https://amarisct.github.io/Amaris/"},
-            "inLanguage": "en"
+            "url": article["url"], "mainEntityOfPage": {"@type": "WebPage", "@id": article["url"]},
+            "image": [OG_IMAGE], "author": {k: v for k, v in PUBLISHER.items() if k != "logo"}, "publisher": PUBLISHER,
+            "isPartOf": WEBSITE, "inLanguage": "en", "articleSection": article["category"],
+            "wordCount": words, "keywords": ", ".join(keywords),
         }
         if article["date"]:
-            schema["datePublished"] = article["date"]
+            graph["datePublished"] = article["date"]
+            graph["dateModified"] = article["date"]
+        if article.get("about"):
+            graph["about"] = [{"@type": "Thing", "name": x["name"], "sameAs": x["url"]} for x in article["about"]]
+        if article.get("citations"):
+            graph["citation"] = article["citations"]
+        crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Artificially Intelligent", "item": SITE},
+            {"@type": "ListItem", "position": 2, "name": "Published Research", "item": SITE + "research/published/"},
+            {"@type": "ListItem", "position": 3, "name": article["title"], "item": article["url"]}]}
+        schema = [graph, crumbs]
         page = '<main class="page"><article>'
         page += f'<p class="eyebrow">Published Research / {esc(article["category"])}</p>'
         page += f'<h1>{esc(article["title"])}</h1>'
         page += f'<p class="deck">{esc(article["description"])}</p>'
         if article["date_label"]:
-            page += f'<p class="meta"><time datetime="{article["date"]}">{esc(article["date_label"])}</time></p>'
+            page += f'<p class="meta"><time datetime="{article["date"]}">{esc(article["date_label"])}</time> · {article["minutes"]} min read · amaris ct</p>'
         page += f'<div class="article-body">{article["body"]}</div></article>'
         page += '<section class="links" aria-label="Related articles"><p class="eyebrow">Continue exploring</p>'
         page += related or '<p><a href="../">Browse published research ↗</a></p>'
@@ -190,7 +301,8 @@ def make():
         file = OUTPUT / article["slug"] / "index.html"
         file.parent.mkdir(parents=True, exist_ok=True)
         file.write_text(webpage(title=article["title"], description=article["description"],
-                                url=article["url"], root_rel="../../../", content=page, schema=schema), encoding="utf-8")
+                                url=article["url"], root_rel="../../../", content=page, schema=schema,
+                                page_title=article.get("seo_title", ""), published=article["date"]), encoding="utf-8")
     cards = ""
     for article in articles:
         cards += f'<a class="card" href="{esc(article["slug"])}/">'
@@ -204,7 +316,10 @@ def make():
                f'<section class="cards" aria-label="Published research">{cards}</section></main>')
     (OUTPUT / "index.html").write_text(
         webpage(title="Published Research", description="Read published research and essays on consciousness, artificial intelligence, memory, digital identity, and culture.",
-                url=SITE + "research/published/", root_rel="../../", content=listing),
+                url=SITE + "research/published/", root_rel="../../", content=listing, og_type="website",
+                schema={"@context": "https://schema.org", "@type": "CollectionPage", "name": "Published Research", "url": SITE + "research/published/",
+                        "isPartOf": WEBSITE, "mainEntity": {"@type": "ItemList", "itemListElement": [
+                            {"@type": "ListItem", "position": i + 1, "url": x["url"], "name": x["title"]} for i, x in enumerate(articles)]}}),
         encoding="utf-8")
     manifest_items = []
     for x in articles:
@@ -222,19 +337,26 @@ def make():
         })
     manifest = {"schemaVersion": 2, "articles": manifest_items}
     (OUTPUT / "manifest.json").write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    write_homepage(articles)
     urls = [SITE, SITE + "intelligence-index/", SITE + "interactives/consciousness-map.html",
             SITE + "research/published/", SITE + "research-atlas/", SITE + "theory-chamber/", SITE + "theory-grid/", SITE + "museum/", SITE + "unanswered-archive/", SITE + "research-observatory/", SITE + "search/", SITE + "inquiry-engine/", SITE + "lexicon/",
-            SITE + "guides/", SITE + "guides/what-ai-remembers-about-you/", SITE + "guides/griefbots/", SITE + "guides/ai-companions/"] + [x["url"] for x in articles]
+            SITE + "guides/", SITE + "guides/what-ai-remembers-about-you/", SITE + "guides/griefbots/", SITE + "guides/ai-companions/"] + [SITE + f"lexicon/{sl}/" for sl, _ in lexicon_terms()] + [x["url"] for x in articles]
     li_urls = ROOT / "learning-institute" / "data" / "sitemap-urls.json"
     if li_urls.exists():
         # published Learning Institute pages only (the list is written from the published courses; planned courses are never in it)
         urls += [u for u in json.loads(li_urls.read_text(encoding="utf-8")) if u not in urls]
+    # Only pages with a known date get a lastmod; a made-up date would be worse than none.
+    LASTMOD = {x["url"]: x["date"] for x in articles if x["date"]}
+    LASTMOD.update({SITE + "guides/what-ai-remembers-about-you/": "2026-10-29", SITE + "guides/griefbots/": "2026-10-29",
+                    SITE + "guides/ai-companions/": "2026-12-02", SITE + "guides/": "2026-12-02"})
     ns = "http://www.sitemaps.org/schemas/sitemap/0.9"
     ET.register_namespace("", ns)
     urlset = ET.Element("{" + ns + "}urlset")
     for url in urls:
         entry = ET.SubElement(urlset, "{" + ns + "}url")
         ET.SubElement(entry, "{" + ns + "}loc").text = url
+        if url in LASTMOD:
+            ET.SubElement(entry, "{" + ns + "}lastmod").text = LASTMOD[url]
     ET.indent(urlset, space="  ")
     (ROOT / "sitemap.xml").write_bytes(
         b'<?xml version="1.0" encoding="UTF-8"?>\n' + ET.tostring(urlset, encoding="utf-8"))

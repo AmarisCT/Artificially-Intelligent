@@ -52,14 +52,16 @@ def page(*, title, desc, rel, canon, body, current, ld):
 <link rel="apple-touch-icon" href="{rel}apple-touch-icon.png">
 <link rel="manifest" href="{rel}site.webmanifest">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="robots" content="index,follow">
 <meta name="theme-color" content="#0a0d0c">
 <title>{esc(title)} | Artificially Intelligent</title>
 <meta name="description" content="{esc(desc)}">
 <link rel="canonical" href="{SITE}{canon}">
 <meta property="og:type" content="article"><meta property="og:site_name" content="Artificially Intelligent">
 <meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:url" content="{SITE}{canon}">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="{SITE}og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{esc(title)}"><meta name="twitter:description" content="{esc(desc)}"><meta name="twitter:image" content="{SITE}og-image.png">
+<link rel="alternate" type="application/rss+xml" title="Artificially Intelligent: published research" href="{SITE}feed.xml">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
 <script type="application/ld+json">{ldj}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&display=swap">
@@ -84,7 +86,7 @@ def page(*, title, desc, rel, canon, body, current, ld):
 def article_ld(title, desc, canon, published, modified=None):
     org = {"@type": "Organization", "name": "amaris ct", "alternateName": "amaris creative tech", "url": STUDIO}
     return {"@context": "https://schema.org", "@type": "Article", "headline": title, "description": desc, "url": SITE + canon,
-            "datePublished": published, "dateModified": modified or CHECKED, "inLanguage": "en", "author": org, "publisher": org,
+            "datePublished": published, "dateModified": modified or CHECKED, "inLanguage": "en", "image": [SITE + "og-image.png"], "author": org, "publisher": org,
             "isPartOf": {"@type": "WebSite", "name": "Artificially Intelligent", "url": SITE}}
 
 

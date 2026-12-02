@@ -12,6 +12,9 @@ import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
 
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import local_articles
+
 API = "https://artificiallyintelligent.artificiallyint-co.chatgpt.site/api/public/articles"
 SITE = "https://amarisct.github.io/Artificially-Intelligent/"
 OUT = pathlib.Path("feed.xml")
@@ -71,6 +74,20 @@ for a in articles:
     pub_date = date(a.get("publishedAt") or a.get("published_at"))
     if pub_date:
         ET.SubElement(item, "pubDate").text = pub_date
+    added += 1
+# Articles written in content/articles/ join the feed unless Architect already has the same one.
+have = {re.sub(r"[^a-z0-9]+", "-", (i.findtext("title") or "").lower()).strip("-") for i in channel.findall("item")}
+for la in local_articles.load():
+    if la["slug"] in have:
+        continue
+    item = ET.SubElement(channel, "item")
+    ET.SubElement(item, "title").text = la["title"]
+    ET.SubElement(item, "link").text = SITE + "research/published/" + la["slug"] + "/"
+    ET.SubElement(item, "guid", {"isPermaLink": "false"}).text = la["id"]
+    ET.SubElement(item, "description").text = la["description"]
+    ET.SubElement(item, "{%s}encoded" % CONTENT).text = la["body"]
+    ET.SubElement(item, "category").text = la["category"]
+    ET.SubElement(item, "pubDate").text = email.utils.format_datetime(dt.datetime.fromisoformat(la["date"] + "T12:00:00+00:00"))
     added += 1
 if not added:
     sys.exit("No complete live articles; preserving any existing feed.")
