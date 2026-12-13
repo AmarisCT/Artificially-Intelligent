@@ -71,7 +71,7 @@ def page(*, title, desc, canon, body, ld):
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300&display=swap">
 <link rel="stylesheet" href="../styles.css">
 <style>.static-entry h2{{font:400 1.5rem/1.25 Newsreader,Georgia,serif;margin:1.8em 0 .5em}}.static-entry h3{{font:500 1.02rem/1.3 'Hanken Grotesk',sans-serif;margin:1.2em 0 .3em}}.static-entry ol.refs{{padding-left:1.3em}}.static-entry ol.refs li{{margin:0 0 .55em}}.static-entry sup a{{text-decoration:none}}.static-entry ul.rel{{padding-left:1.2em}}.static-entry ul.rel li{{margin:0 0 .6em}}.static-entry .banner{{border:1px solid rgba(255,255,255,.2);padding:14px 18px;margin:18px 0}}</style>
-</head>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="8f2c6503-a3b6-4358-bc12-5c25381f39a4" data-domains="amarisct.github.io" data-exclude-search="true" data-exclude-hash="true" data-tag="artificially-intelligent"></script></head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><a id="brand" class="brand" href="../../">Artificially <i>Intelligent</i></a><nav class="site" aria-label="Site"><a href="../">Lexicon</a> <a href="../../research/published/">Published research</a> <a href="../../guides/">Guides</a> <a href="../../search/">Search</a></nav></header>

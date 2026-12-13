@@ -128,7 +128,7 @@ def render_page(c: dict, tax: dict, colls: dict, index: dict, concept_names: dic
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300&display=swap">
 <link rel="stylesheet" href="../../styles.css">
-<script type="application/ld+json">{ld_json(ld)}</script></head>
+<script type="application/ld+json">{ld_json(ld)}</script><script defer src="https://cloud.umami.is/script.js" data-website-id="8f2c6503-a3b6-4358-bc12-5c25381f39a4" data-domains="amarisct.github.io" data-exclude-search="true" data-exclude-hash="true" data-tag="artificially-intelligent"></script></head>
 <body class="static">
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><a class="brand" href="../../../">Artificially <i>Intelligent</i></a><nav class="site" aria-label="Research Commons"><a href="../../">The Research Commons</a><a href="../../#library">Library</a></nav></header>

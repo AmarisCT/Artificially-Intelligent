@@ -160,7 +160,7 @@ def webpage(*, title: str, description: str, url: str, root_rel: str, content: s
 <meta name="twitter:image" content="{OG_IMAGE}">
 {script}
 <style>{CSS}</style>
-</head>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="8f2c6503-a3b6-4358-bc12-5c25381f39a4" data-domains="amarisct.github.io" data-exclude-search="true" data-exclude-hash="true" data-tag="artificially-intelligent"></script></head>
 <body>
 <header><div class="page top">
 <a class="brand" href="{root_rel}">Artificially <b>Intelligent</b></a>
