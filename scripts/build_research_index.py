@@ -132,7 +132,7 @@ CONCEPT_SUBJECT = {
 CATEGORY_SUBJECT = {"human": "Consciousness", "ai": "Artificial Intelligence", "neuro": "Neuroscience", "mind": "Philosophy", "memory": "Memory", "ethics": "Ethics"}
 SOURCE_TYPE = {"article": "Original essay", "source": "External publication", "question": "Site research record", "theory": "Site research record",
                "comparison": "Site research record", "concept": "Site research record", "museum": "Site research record",
-               "course": "Learning Institute", "lesson": "Learning Institute", "contribution": "Visitor contribution (approved, not peer reviewed)"}
+               "course": "Learning Institute", "lesson": "Learning Institute", "person": "Site research record (profile)", "contribution": "Visitor contribution (approved, not peer reviewed)"}
 
 STOPW = set("a an the of to in on at for and or is are was were be been it its that this with by as from into than then there their they them not no if so such very more most also just which who what when where how why can could would should do does did has have had but about over under between through during while these those his her our your you we i".split())
 
@@ -210,7 +210,7 @@ def enrich(res, vocab, root, uq, theories, manifest, today):
             r["hasFullText"] = bool(body)
         elif r["type"] == "source":
             body = " ".join([r.get("summary") or "", (r.get("limitations") or "")])
-        elif r["type"] in ("course", "lesson", "contribution"):
+        elif r["type"] in ("course", "lesson", "contribution", "person"):
             body = r.pop("_body", "")
         if body:
             r["body"] = body_terms(body)
@@ -504,6 +504,38 @@ def build(root: pathlib.Path, atlas_path: pathlib.Path):
             if e["a"] in res and e["b"] in res:
                 edge(e["a"], e["b"], e["why"], e["kind"], "research-commons")
 
+    # ---------------- Behind the Redactions: declassified documents and the people they name ----------------
+    # Single source of truth: behind-the-redactions/data/*.json. Documents are primary sources; people are site profiles that
+    # keep "what the document says" separate from outside research (see the labels in people.json).
+    btr = root / "behind-the-redactions" / "data"
+    if (btr / "documents.json").exists() and (btr / "people.json").exists():
+        BTR = f"{SITE}behind-the-redactions/"
+        DOC_CONCEPTS = {"soviet": ["ai", "computing", "intelligence", "learning"], "mt": ["language", "understanding", "computing", "ai"],
+                        "info": ["archives", "computing", "ai", "accountability"], "psi": ["method", "reasoning", "accountability"]}
+        # No document-to-question edges on purpose: the Inquiry Engine treats linked publications as evidence for a question, and a declassified memo is not evidence about consciousness or understanding.
+        bd = load(btr / "documents.json")["documents"]
+        bp = load(btr / "people.json")["people"]
+        for d in bd:
+            add({"id": f"src:btr-{d['id']}", "type": "source", "title": d["title"], "authors": [d["by"]], "year": (d["date"] or "")[:4] or None,
+                 "venue": "CIA FOIA Electronic Reading Room" if d.get("recordId") else "CIA Studies in Intelligence", "doi": None, "url": d["url"],
+                 "summary": clip(d["summary"], 420), "concepts": sorted(set(DOC_CONCEPTS[d["cluster"]])), "date": d["date"],
+                 "evidenceType": "primary-document", "evidenceLabel": "Declassified primary document (CIA)", "access": "Open (US government record)", "read": "Linked, summarized in our words",
+                 "limitations": "Government document; reflects the views of its authors at the time. " + (d.get("note") or ""),
+                 "attribution": "Behind the Redactions, Artificially Intelligent", "reviewStatus": "Summary written by this site; document not independently verified",
+                 "perQuestion": {}, "deskKey": None, "origins": ["behind-the-redactions"]})
+        for p in bp:
+            body = " ".join([p["role"], p["fromDocument"], p.get("outside") or "", " ".join(p["works"])])
+            add({"id": f"person:{p['id']}", "type": "person", "title": p["name"], "summary": clip(p["role"] + ". " + p["fromDocument"], 420),
+                 "concepts": sorted(set(DOC_CONCEPTS[p["cluster"]])), "url": f"{BTR}#{p['id']}", "date": None, "years": p["years"],
+                 "attribution": "Behind the Redactions, Artificially Intelligent (profile with linked sources)", "reviewStatus": "Editorial profile; claims labelled From the source / Reported / Our reading",
+                 "deskKey": None, "_body": body})
+            for dd in p["docs"]:
+                if f"src:btr-{dd}" in res:
+                    edge(f"person:{p['id']}", f"src:btr-{dd}", "Named in this declassified document", "verified-metadata", "behind-the-redactions")
+            for rr in p["related"]:
+                if rr in {x["id"] for x in bp} and p["id"] < rr:
+                    edge(f"person:{p['id']}", f"person:{rr}", "Connected in this room's profiles", "editorial", "behind-the-redactions")
+
     # concept resources inherit question concepts for retrieval
     for k, r in res.items():
         r["concepts"] = sorted(set(c for c in r.get("concepts", []) if c))
@@ -565,6 +597,7 @@ def adapters(root, counts):
         ("Unanswered Archive questions", "question", "unanswered-archive/data/questions.json", "Archive data"),
         ("Publications (Archive, Theory Chamber, Observatory)", "source", "research-observatory/data/publications.json", "Observatory data"),
         ("Museum of Human Memory rooms", "museum", "museum/data/museum.json", "Museum data"),
+        ("Behind the Redactions (declassified documents; people profiles)", "person", "behind-the-redactions/data/people.json", "Behind the Redactions data"),
         ("Learning Institute lessons (published courses only)", "lesson", "learning-institute/data/lessons.json", "Learning Institute data"),
         ("Research Commons (approved visitor contributions)", "contribution", "research-commons/data/public-contributions.json", "No contribution has been approved yet"),
         ("Lexicon of Intelligence", None, "lexicon/data/concepts.json", "Not published yet"),

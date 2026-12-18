@@ -96,6 +96,7 @@ def write_homepage(articles):
              ("theory-chamber/", "Theory Chamber", "Compare scientific and philosophical theories of consciousness, with sources."),
              ("theory-grid/", "Case Grid", "One case, read through six theories of consciousness."),
              ("museum/", "Museum of Human Memory", "Seven rooms on how people have kept and passed on knowledge."),
+             ("behind-the-redactions/", "Behind the Redactions", "Declassified CIA documents on machine intelligence, and the people they name."),
              ("unanswered-archive/", "The Unanswered Archive", "Open questions, with sources and statuses."),
              ("research-atlas/", "Research Atlas", "Concepts, essays and pathways across the archive."),
              ("inquiry-engine/", "Inquiry Engine", "A guided pathway from any question to sources."),
@@ -339,7 +340,7 @@ def make():
     (OUTPUT / "manifest.json").write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     write_homepage(articles)
     urls = [SITE, SITE + "intelligence-index/", SITE + "interactives/consciousness-map.html",
-            SITE + "research/published/", SITE + "research-atlas/", SITE + "theory-chamber/", SITE + "theory-grid/", SITE + "museum/", SITE + "unanswered-archive/", SITE + "research-observatory/", SITE + "search/", SITE + "inquiry-engine/", SITE + "lexicon/",
+            SITE + "research/published/", SITE + "research-atlas/", SITE + "theory-chamber/", SITE + "theory-grid/", SITE + "museum/", SITE + "behind-the-redactions/", SITE + "unanswered-archive/", SITE + "research-observatory/", SITE + "search/", SITE + "inquiry-engine/", SITE + "lexicon/",
             SITE + "guides/", SITE + "guides/what-ai-remembers-about-you/", SITE + "guides/griefbots/", SITE + "guides/ai-companions/"] + [SITE + f"lexicon/{sl}/" for sl, _ in lexicon_terms()] + [x["url"] for x in articles]
     li_urls = ROOT / "learning-institute" / "data" / "sitemap-urls.json"
     if li_urls.exists():

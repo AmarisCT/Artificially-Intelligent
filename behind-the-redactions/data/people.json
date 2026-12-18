@@ -1,0 +1,621 @@
+{
+ "labels": {
+  "doc": "From the source",
+  "rep": "Reported",
+  "our": "Our reading",
+  "spec": "Speculation"
+ },
+ "people": [
+  {
+   "id": "lyapunov",
+   "name": "Aleksei A. Lyapunov",
+   "years": "1911–1973",
+   "cluster": "soviet",
+   "role": "Founder of Soviet cybernetics",
+   "docs": [
+    "d01"
+   ],
+   "fromDocument": "The 1964 report places Soviet machine-intelligence work under cybernetics, the field he helped organize.",
+   "outside": "He edited the series Problems of Cybernetics, taught an early programming course at Moscow University in the early 1950s, and set up cybernetics work at Novosibirsk in 1961.",
+   "works": [
+    "Problems of Cybernetics (editor)"
+   ],
+   "sources": [
+    {
+     "title": "Wikipedia: Alexey Lyapunov",
+     "url": "https://en.wikipedia.org/wiki/Alexey_Lyapunov"
+    },
+    {
+     "title": "IT History Society",
+     "url": "https://ithistory.org/node/30620"
+    }
+   ],
+   "related": [
+    "kolmogorov",
+    "glushkov"
+   ]
+  },
+  {
+   "id": "kolmogorov",
+   "name": "Andrey N. Kolmogorov",
+   "years": "1903–1987",
+   "cluster": "soviet",
+   "role": "Mathematician",
+   "docs": [
+    "d01"
+   ],
+   "fromDocument": "The report describes him as optimistic about modeling the brain.",
+   "outside": "His 1933 book on the foundations of probability set the modern framework. In 1965 he proposed what is now called Kolmogorov complexity: the length of the shortest program that produces a string.",
+   "works": [
+    "Foundations of the Theory of Probability (1933)",
+    "Kolmogorov complexity (1965)"
+   ],
+   "sources": [
+    {
+     "title": "MacTutor biography",
+     "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Kolmogorov/"
+    },
+    {
+     "title": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Andrey_Kolmogorov"
+    }
+   ],
+   "related": [
+    "lyapunov"
+   ]
+  },
+  {
+   "id": "glushkov",
+   "name": "Viktor M. Glushkov",
+   "years": "1923–1982",
+   "cluster": "soviet",
+   "role": "Cyberneticist, Kyiv",
+   "docs": [
+    "d01"
+   ],
+   "fromDocument": "Named in the 1964 survey of Soviet work.",
+   "outside": "He led the Institute of Cybernetics in Kyiv (from 1962) and proposed OGAS, a national computer network for economic management. Benjamin Peters tells the story of why it was not built in his 2016 book How Not to Network a Nation.",
+   "works": [
+    "OGAS proposal (1962)"
+   ],
+   "sources": [
+    {
+     "title": "Wikipedia: Victor Glushkov",
+     "url": "https://en.wikipedia.org/wiki/Victor_Glushkov"
+    },
+    {
+     "title": "Wikipedia: OGAS",
+     "url": "https://en.wikipedia.org/wiki/OGAS"
+    }
+   ],
+   "related": [
+    "lyapunov",
+    "amosov"
+   ]
+  },
+  {
+   "id": "anokhin",
+   "name": "Pyotr K. Anokhin",
+   "years": "1898–1974",
+   "cluster": "soviet",
+   "role": "Physiologist, student of Pavlov",
+   "docs": [
+    "d01"
+   ],
+   "fromDocument": "Named in the report's physiology material.",
+   "outside": "He developed the theory of functional systems and described feedback in biological control in the 1930s.",
+   "works": [
+    "Theory of functional systems"
+   ],
+   "sources": [
+    {
+     "title": "Wikipedia: Pyotr Anokhin",
+     "url": "https://en.wikipedia.org/wiki/Pyotr_Anokhin"
+    }
+   ],
+   "related": [
+    "amosov"
+   ]
+  },
+  {
+   "id": "aizerman",
+   "name": "Aizerman, Braverman and Rozonoer",
+   "years": "1960s",
+   "cluster": "soviet",
+   "role": "Control theorists, Moscow",
+   "docs": [
+    "d01"
+   ],
+   "fromDocument": "The report's references include their pattern-recognition work.",
+   "outside": "In 1964 they published the potential functions method in Avtomatika i Telemekhanika 25. Their abstract says the perceptron is one realization of the method. Braverman also proposed a compactness hypothesis for recognition. The potential-function idea is a forerunner of what are now called kernel methods; that link is our reading, not the report's.",
+   "works": [
+    "Potential functions method (1964)",
+    "Compactness hypothesis"
+   ],
+   "sources": [
+    {
+     "title": "Mathnet.ru: 1964 paper",
+     "url": "https://mathnet.ru/eng/at11677"
+    },
+    {
+     "title": "IPU RAS: Braverman",
+     "url": "https://www.ipu.ru/en/node/72746"
+    }
+   ],
+   "related": [
+    "bongard",
+    "ivakhnenko"
+   ]
+  },
+  {
+   "id": "bongard",
+   "name": "Mikhail M. Bongard",
+   "years": "1924–1971",
+   "cluster": "soviet",
+   "role": "Pattern-recognition researcher",
+   "docs": [
+    "d01"
+   ],
+   "fromDocument": "Named among Soviet recognition researchers.",
+   "outside": "He wrote The Problem of Recognition (1967; English edition Pattern Recognition, 1970) and designed about a hundred visual puzzles now called Bongard problems, which Douglas Hofstadter popularized in Gödel, Escher, Bach.",
+   "works": [
+    "The Problem of Recognition (1967)",
+    "Bongard problems"
+   ],
+   "sources": [
+    {
+     "title": "Wikipedia: Bongard problem",
+     "url": "https://en.wikipedia.org/wiki/Bongard_problem"
+    }
+   ],
+   "related": [
+    "aizerman"
+   ]
+  },
+  {
+   "id": "ivakhnenko",
+   "name": "Aleksei G. Ivakhnenko",
+   "years": "1913–2007",
+   "cluster": "soviet",
+   "role": "Cyberneticist, Kyiv",
+   "docs": [
+    "d01"
+   ],
+   "fromDocument": "Soviet work on self-organizing learning systems appears in the report's survey.",
+   "outside": "With Lapa he published the Group Method of Data Handling in 1965 and had networks of eight layers by 1971. Jürgen Schmidhuber's history of deep learning calls him the father of deep learning, which is that author's judgment.",
+   "works": [
+    "Ivakhnenko and Lapa (1965)",
+    "Group Method of Data Handling"
+   ],
+   "sources": [
+    {
+     "title": "Wikipedia: Alexey Ivakhnenko",
+     "url": "https://en.wikipedia.org/wiki/Alexey_Ivakhnenko"
+    },
+    {
+     "title": "Schmidhuber overview (arXiv)",
+     "url": "https://arxiv.org/abs/1404.7828"
+    }
+   ],
+   "related": [
+    "aizerman"
+   ]
+  },
+  {
+   "id": "amosov",
+   "name": "Nikolai M. Amosov",
+   "years": "1913–2002",
+   "cluster": "soviet",
+   "role": "Heart surgeon and cyberneticist",
+   "docs": [
+    "d01"
+   ],
+   "fromDocument": "Named in the report's survey of modeling the mind.",
+   "outside": "A heart surgeon in Kyiv, he also wrote Modeling of Thinking and of the Mind (1965) and founded Ukrainian biocybernetics.",
+   "works": [
+    "Modeling of Thinking and of the Mind (1965)"
+   ],
+   "sources": [
+    {
+     "title": "Wikipedia: Nikolai Amosov",
+     "url": "https://en.wikipedia.org/wiki/Nikolai_Amosov"
+    },
+    {
+     "title": "cyberneticzoo",
+     "url": "https://cyberneticzoo.com/?p=2511"
+    }
+   ],
+   "related": [
+    "glushkov",
+    "anokhin"
+   ]
+  },
+  {
+   "id": "keldysh",
+   "name": "Mstislav V. Keldysh",
+   "years": "1911–1978",
+   "cluster": "soviet",
+   "role": "President of the USSR Academy of Sciences",
+   "docs": [
+    "d01"
+   ],
+   "fromDocument": "Named in the report as part of the Academy's leadership.",
+   "outside": "He was Academy president from 1961 to 1975 and organized applied mathematics at the Steklov Institute.",
+   "works": [
+    "Applied mathematics at Steklov"
+   ],
+   "sources": [
+    {
+     "title": "MacTutor biography",
+     "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Keldysh_Mstislav/"
+    }
+   ],
+   "related": [
+    "lyapunov"
+   ]
+  },
+  {
+   "id": "borel",
+   "name": "Paul A. Borel",
+   "years": "",
+   "cluster": "mt",
+   "role": "CIA Assistant Director for Central Reference",
+   "docs": [
+    "d02",
+    "d05"
+   ],
+   "fromDocument": "He testified in May 1960 that the CIA had backed machine translation since 1951. He also chaired the USIB Documentation Committee.",
+   "outside": "",
+   "works": [
+    "Statement to the House Committee on Science and Astronautics (1960)"
+   ],
+   "sources": [
+    {
+     "title": "CIA reading room record",
+     "url": "https://www.cia.gov/readingroom/document/cia-rdp80b01139a000200040009-9"
+    }
+   ],
+   "related": [
+    "howerton",
+    "dostert"
+   ]
+  },
+  {
+   "id": "howerton",
+   "name": "Paul W. Howerton",
+   "years": "",
+   "cluster": "mt",
+   "role": "CIA Deputy Assistant Director",
+   "docs": [
+    "d03"
+   ],
+   "fromDocument": "His October 1960 paper lists what an operational translation system would need and names Dostert's Georgetown program.",
+   "outside": "",
+   "works": [
+    "The Parameters of an Operational Machine Translation System (1960/1961)"
+   ],
+   "sources": [
+    {
+     "title": "Mechanical Translation, 1961 (ACL mirror)",
+     "url": "https://aclanthology.org/www.mt-archive.info/50/MT-1961-Howerton.pdf"
+    }
+   ],
+   "related": [
+    "borel",
+    "dostert"
+   ]
+  },
+  {
+   "id": "dostert",
+   "name": "Leon E. Dostert",
+   "years": "",
+   "cluster": "mt",
+   "role": "Georgetown University linguist",
+   "docs": [
+    "d02",
+    "d03"
+   ],
+   "fromDocument": "Named as leading the Georgetown machine translation program the CIA supported.",
+   "outside": "He had been Eisenhower's interpreter. The Georgetown–IBM demonstration of 7 January 1954, with IBM's Cuthbert Hurd and Peter Sheridan and Georgetown's Paul Garvin, translated about 60 Russian sentences using 6 rules and 250 words.",
+   "works": [
+    "Georgetown–IBM demonstration (1954)"
+   ],
+   "sources": [
+    {
+     "title": "Hutchins, The first public demonstration",
+     "url": "https://open.unive.it/hitrade/books/HutchinsFirst.pdf"
+    },
+    {
+     "title": "Hutchins, AMTA 2004",
+     "url": "https://aclanthology.org/www.mt-archive.info/00/AMTA-2004-Hutchins.pdf"
+    }
+   ],
+   "related": [
+    "howerton",
+    "barhillel"
+   ]
+  },
+  {
+   "id": "barhillel",
+   "name": "Yehoshua Bar-Hillel",
+   "years": "",
+   "cluster": "mt",
+   "role": "Philosopher and linguist (outside context)",
+   "docs": [],
+   "fromDocument": "We have not confirmed that these documents name him. He appears here as the best-known critic of the field they describe.",
+   "outside": "He organized the first machine-translation conference at MIT in 1952. His 1959–1960 reports argued that fully automatic high-quality translation is an unreasonable goal.",
+   "works": [
+    "Report on the State of Machine Translation (1959/1960)"
+   ],
+   "sources": [
+    {
+     "title": "Bar-Hillel 1960 (ACL mirror)",
+     "url": "https://aclanthology.org/www.mt-archive.info/Bar-Hillel-1960.pdf"
+    },
+    {
+     "title": "Hutchins, TMI 1997",
+     "url": "https://aclanthology.org/www.mt-archive.info/TMI-1997-Hutchins.pdf"
+    }
+   ],
+   "related": [
+    "dostert"
+   ]
+  },
+  {
+   "id": "becker",
+   "name": "Joseph Becker",
+   "years": "1923–1995",
+   "cluster": "info",
+   "role": "CIA records-systems chief, information scientist",
+   "docs": [
+    "d06",
+    "d07"
+   ],
+   "fromDocument": "His 1960 article argued about what computers could do for intelligence work. The 2026 essay reads him as treating computers as tools whose value depends on use.",
+   "outside": "He ran CIA records systems until 1968, co-wrote Information Storage and Retrieval (Wiley, 1963) with Robert Hayes, became president of ASIS in 1969, and co-founded Becker & Hayes.",
+   "works": [
+    "The Computer: Capabilities, Prospects, and Implications (1960)",
+    "Information Storage and Retrieval (1963)"
+   ],
+   "sources": [
+    {
+     "title": "Becker biography (IU)",
+     "url": "https://tisj.sitehost.iu.edu/contact/ratojb.pdf"
+    }
+   ],
+   "related": [
+    "hayes",
+    "malphurs"
+   ]
+  },
+  {
+   "id": "hayes",
+   "name": "Robert M. Hayes",
+   "years": "1926–2022",
+   "cluster": "info",
+   "role": "Information scientist",
+   "docs": [],
+   "fromDocument": "Not named in the documents here; he appears as Becker's co-author.",
+   "outside": "Co-author with Becker of Information Storage and Retrieval (1963).",
+   "works": [
+    "Information Storage and Retrieval (1963)"
+   ],
+   "sources": [
+    {
+     "title": "Becker biography (IU)",
+     "url": "https://tisj.sitehost.iu.edu/contact/ratojb.pdf"
+    }
+   ],
+   "related": [
+    "becker"
+   ]
+  },
+  {
+   "id": "malphurs",
+   "name": "Kenneth Malphurs",
+   "years": "",
+   "cluster": "info",
+   "role": "CIA Senior Analytic Service",
+   "docs": [
+    "d06"
+   ],
+   "fromDocument": "Author of the 2026 Studies in Intelligence essay. He compares Becker's 1960 arguments with today's AI questions and concludes the key questions are institutional.",
+   "outside": "",
+   "works": [
+    "We Have Been Here Before (2026)"
+   ],
+   "sources": [
+    {
+     "title": "CIA essay page",
+     "url": "https://www.cia.gov/resources/csi/studies-in-intelligence/studies-in-intelligence-vol-70-no-2-extracts-june-2026/we-have-been-here-before-joseph-beckers-computer-and-the-ai-question/"
+    }
+   ],
+   "related": [
+    "becker"
+   ]
+  },
+  {
+   "id": "gale",
+   "name": "Manfred Gale",
+   "years": "",
+   "cluster": "psi",
+   "role": "Chair, Grill Flame committee",
+   "docs": [
+    "d08",
+    "d10"
+   ],
+   "fromDocument": "He chaired the 1979 committee and sent an interim report to Dr. LaBerge in August 1979.",
+   "outside": "",
+   "works": [
+    "Grill Flame Scientific Evaluation Committee report (1979)"
+   ],
+   "sources": [
+    {
+     "title": "CIA reading room record",
+     "url": "https://www.cia.gov/readingroom/document/cia-rdp96-00788r001300120001-5"
+    }
+   ],
+   "related": [
+    "laberge",
+    "davis"
+   ]
+  },
+  {
+   "id": "laberge",
+   "name": "Walter LaBerge",
+   "years": "",
+   "cluster": "psi",
+   "role": "Under Secretary of the Army, 1979",
+   "docs": [
+    "d09",
+    "d10"
+   ],
+   "fromDocument": "The March 1980 memo records that he suggested the committee in June 1979.",
+   "outside": "",
+   "works": [
+    "Suggested the Grill Flame committee"
+   ],
+   "sources": [
+    {
+     "title": "CIA reading room record",
+     "url": "https://www.cia.gov/readingroom/document/cia-rdp96-00788r001200230056-4"
+    }
+   ],
+   "related": [
+    "gale",
+    "davis"
+   ]
+  },
+  {
+   "id": "davis",
+   "name": "Ruth M. Davis",
+   "years": "1928–2012",
+   "cluster": "psi",
+   "role": "Computer scientist, Defense official",
+   "docs": [
+    "d09"
+   ],
+   "fromDocument": "The memo records that she advised in July 1979 that the committee review the whole Defense Department posture.",
+   "outside": "She was deputy under secretary of defense for research and advanced technology (1977–79), earlier directed the NBS Institute for Computer Sciences and Technology, then served as assistant secretary of energy (1979–81).",
+   "works": [
+    "Advice to the Grill Flame committee (1979)"
+   ],
+   "sources": [
+    {
+     "title": "National Academy of Engineering memorial",
+     "url": "https://www.nationalacademies.org/read/18477/chapter/14"
+    }
+   ],
+   "related": [
+    "laberge",
+    "gale"
+   ]
+  },
+  {
+   "id": "puthoff-targ",
+   "name": "Harold Puthoff and Russell Targ",
+   "years": "",
+   "cluster": "psi",
+   "role": "SRI laser physicists",
+   "docs": [
+    "d14",
+    "d17"
+   ],
+   "fromDocument": "They wrote the 1973 research proposal and the 1974 Nature paper on remote viewing.",
+   "outside": "They worked at SRI International, where the program studied remote viewing. Targ later wrote Mind-Reach with Puthoff. Ingo Swann and Uri Geller are associated with the SRI tests.",
+   "works": [
+    "Proposal for Research (1973)",
+    "Nature paper (1974)",
+    "Mind-Reach"
+   ],
+   "sources": [
+    {
+     "title": "Wikipedia: Parapsychology research at SRI",
+     "url": "https://en.wikipedia.org/wiki/Parapsychology_research_at_SRI"
+    },
+    {
+     "title": "CIA reading room: Nature paper",
+     "url": "https://www.cia.gov/readingroom/document/cia-rdp96-00787r000100220001-8"
+    }
+   ],
+   "related": [
+    "hyman",
+    "utts"
+   ]
+  },
+  {
+   "id": "hyman",
+   "name": "Ray Hyman",
+   "years": "",
+   "cluster": "psi",
+   "role": "Psychologist, University of Oregon",
+   "docs": [
+    "d15",
+    "d16"
+   ],
+   "fromDocument": "He wrote a skeptical evaluation of the SRI/SAIC program in August 1995 and was one of two reviewers for the AIR evaluation.",
+   "outside": "Per Wikipedia's account of Jessica Utts, Hyman agreed that the effects looked statistically significant but called her conclusion premature.",
+   "works": [
+    "Preliminary Evaluation of the SRI/SAIC Anomalous Mental Phenomena Program (1995)"
+   ],
+   "sources": [
+    {
+     "title": "Wikipedia: Jessica Utts",
+     "url": "https://en.wikipedia.org/wiki/Jessica_Utts"
+    }
+   ],
+   "related": [
+    "utts"
+   ]
+  },
+  {
+   "id": "utts",
+   "name": "Jessica Utts",
+   "years": "",
+   "cluster": "psi",
+   "role": "Statistician, UC Davis",
+   "docs": [
+    "d16"
+   ],
+   "fromDocument": "She was the statistics reviewer on the 1995 AIR evaluation panel.",
+   "outside": "",
+   "works": [
+    "Reviewer statement in the AIR evaluation (1995)"
+   ],
+   "sources": [
+    {
+     "title": "Wikipedia: Jessica Utts",
+     "url": "https://en.wikipedia.org/wiki/Jessica_Utts"
+    }
+   ],
+   "related": [
+    "hyman"
+   ]
+  },
+  {
+   "id": "air",
+   "name": "Mumford, Rose and Goslin",
+   "years": "",
+   "cluster": "psi",
+   "role": "American Institutes for Research authors",
+   "docs": [
+    "d16"
+   ],
+   "fromDocument": "They wrote An Evaluation of Remote Viewing: Research and Applications (29 Sep 1995).",
+   "outside": "",
+   "works": [
+    "An Evaluation of Remote Viewing (1995)"
+   ],
+   "sources": [
+    {
+     "title": "CIA reading room record",
+     "url": "https://www.cia.gov/readingroom/document/cia-rdp96-00791r000200180006-4"
+    }
+   ],
+   "related": [
+    "hyman",
+    "utts"
+   ]
+  }
+ ]
+}

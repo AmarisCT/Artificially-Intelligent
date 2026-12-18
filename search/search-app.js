@@ -25,7 +25,7 @@ function deskToggle(k) { const o = deskRead(), i = o.items.findIndex(x => x.k ==
 
 function siteNav() {
   const n = $("#site"); n.textContent = "";
-  [["Atlas", "research-atlas/"], ["Theory Chamber", "theory-chamber/"], ["Unanswered Archive", "unanswered-archive/"], ["Observatory", "research-observatory/"], ["Museum", "museum/"], ["Learning Institute", "learning-institute/"]].forEach(([t, u]) => n.append(h("a", { href: safeHref(abs(ROOT + u)) }, t)));
+  [["Atlas", "research-atlas/"], ["Theory Chamber", "theory-chamber/"], ["Unanswered Archive", "unanswered-archive/"], ["Observatory", "research-observatory/"], ["Museum", "museum/"], ["Behind the Redactions", "behind-the-redactions/"], ["Learning Institute", "learning-institute/"]].forEach(([t, u]) => n.append(h("a", { href: safeHref(abs(ROOT + u)) }, t)));
   if (INQ_URL) n.append(h("a", { href: safeHref(INQ_URL) }, "Inquiry Engine"));
   n.append(h("a", { href: "#", "aria-current": "page", onclick: e => { e.preventDefault(); ST.q = ""; location.hash = "#"; route(); } }, "Search"));
   window.__GS = GlobalSearch.mount({ engine: S, searchUrl: location.href.split("#")[0], navHost: n, isFullSearchPage: true });
@@ -107,7 +107,7 @@ function entrance() {
     statusStrip(c, inactive)];
 }
 function statusStrip(c, inactive) {
-  const L = { article: "essays", concept: "concepts", theory: "theories", comparison: "comparisons", question: "open questions", source: "publications", museum: "museum rooms", course: "courses", lesson: "lessons" };
+  const L = { article: "essays", concept: "concepts", theory: "theories", comparison: "comparisons", question: "open questions", source: "publications", museum: "museum rooms", person: "people profiles", course: "courses", lesson: "lessons" };
   return h("div", { class: "strip" }, h("b", null, "What is searchable: "), "records that are published on this site today.",
     h("ul", { class: "counts" }, Object.keys(L).filter(t => c[t]).map(t => h("li", null, h("b", null, c[t]), " " + L[t]))),
     h("p", { class: "inact" }, "Index built " + META.generated + ". New essays appear after the next rebuild of the index." + (inactive.length ? " Not searchable yet: " + inactive.join(", ") + "." : "")),
@@ -150,6 +150,7 @@ function preview() {
   if (r.type === "course" || r.type === "lesson") { row("Level", r.level); row("Part of", r.course); row("Learning objectives", (r.objectives || []).map(o => "• " + o).join("\n")); row("Estimated time", r.type === "course" ? r.minutes + " minutes in all, " + r.lessonCount + " lessons" : r.minutes + " minutes"); }
   if (r.type === "concept") { row("Subjects explored", (r.subjects || []).join(", ")); }
   if (r.type === "museum") { row("Period", r.when); }
+  if (r.type === "person") { row("Years", r.years); }
   row("Research subjects", (r.subject || []).join(", "));
   row("Source", r.attribution); row("Review status", r.reviewStatus); row("Added to the index", r.added);
   const rel = (S.engine.neighbours(r.id) || []).slice(0, 4);

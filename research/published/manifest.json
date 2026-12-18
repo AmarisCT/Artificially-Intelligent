@@ -51,6 +51,20 @@
         "archives"
       ],
       "topicSource": "editorial"
+    },
+    {
+      "id": "2902f891-cc90-4ed3-94a9-0d5bb9b79556",
+      "title": "What Declassified CIA Files Say About Early Machine Intelligence",
+      "url": "https://amarisct.github.io/Artificially-Intelligent/research/published/what-declassified-cia-files-say-about-early-machine-intelligence/",
+      "excerpt": "What declassified CIA documents show about machine translation, Soviet cybernetics, computers in intelligence work and how the government judged claims it could not settle, with the people each document names.",
+      "category": "Artificial Intelligence",
+      "publishedAt": "2026-12-18",
+      "readingMinutes": 4,
+      "topics": [
+        "archives",
+        "ai"
+      ],
+      "topicSource": "keyword"
     }
   ]
 }

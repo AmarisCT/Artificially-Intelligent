@@ -1,0 +1,127 @@
+{
+ "threads": [
+  {
+   "id": "kernels",
+   "title": "From potential functions to learning machines",
+   "blurb": "A 1964 Soviet control-theory paper, a CIA survey, and the question of who invented what.",
+   "steps": [
+    {
+     "ref": "d01",
+     "text": "In 1964 the CIA surveyed Soviet machine-intelligence work and filed it under cybernetics.",
+     "label": "doc"
+    },
+    {
+     "ref": "aizerman",
+     "text": "Aizerman, Braverman and Rozonoer published the potential functions method that year. Their abstract calls the perceptron one realization of it.",
+     "label": "doc"
+    },
+    {
+     "ref": "ivakhnenko",
+     "text": "In Kyiv, Ivakhnenko was building layered learning networks. A later history credits him as an early deep-learning figure.",
+     "label": "rep"
+    },
+    {
+     "ref": "bongard",
+     "text": "Bongard turned recognition into a puzzle set that is still used to test whether a system sees abstractly.",
+     "label": "rep"
+    },
+    {
+     "ref": null,
+     "text": "The potential-function idea resembles kernel methods. Whether it is a direct ancestor is a historian's question; we treat the resemblance as our reading, not a settled lineage.",
+     "label": "our"
+    }
+   ]
+  },
+  {
+   "id": "georgetown",
+   "title": "Georgetown 1954 to the CIA's 1960 testimony",
+   "blurb": "How a demonstration of 60 sentences became an intelligence-agency funding question.",
+   "steps": [
+    {
+     "ref": "dostert",
+     "text": "In January 1954 Georgetown and IBM translated about 60 Russian sentences using 6 rules and 250 words.",
+     "label": "rep"
+    },
+    {
+     "ref": "borel",
+     "text": "In May 1960 a CIA official told Congress the agency had supported machine translation since 1951, mainly for Russian science.",
+     "label": "doc"
+    },
+    {
+     "ref": "howerton",
+     "text": "In October 1960 a CIA deputy listed what an operational system would require.",
+     "label": "doc"
+    },
+    {
+     "ref": "barhillel",
+     "text": "Around the same time Bar-Hillel argued that fully automatic high-quality translation was an unreasonable goal.",
+     "label": "rep"
+    },
+    {
+     "ref": "d04",
+     "text": "By 1976 an Air Force group judged the tools useful for technical Russian and poor for literary text without heavy editing.",
+     "label": "doc"
+    }
+   ]
+  },
+  {
+   "id": "becker",
+   "title": "We have been here before",
+   "blurb": "A 1960 CIA article about computers and a 2026 CIA essay about AI.",
+   "steps": [
+    {
+     "ref": "becker",
+     "text": "Becker ran CIA records systems and wrote about what computers could and could not do for intelligence work.",
+     "label": "rep"
+    },
+    {
+     "ref": "d07",
+     "text": "His 1960 article treats the computer as a tool whose value depends on how it is used.",
+     "label": "doc"
+    },
+    {
+     "ref": "malphurs",
+     "text": "In 2026 Malphurs compares those arguments with today's AI debate and concludes the hard questions are institutional.",
+     "label": "doc"
+    }
+   ]
+  },
+  {
+   "id": "evaluation",
+   "title": "How the government judged a claim it could not settle",
+   "blurb": "Grill Flame to the 1995 review: who asked, who reviewed, and what each side said.",
+   "steps": [
+    {
+     "ref": "puthoff-targ",
+     "text": "SRI proposed the research in 1973 and published in Nature in 1974.",
+     "label": "doc"
+    },
+    {
+     "ref": "laberge",
+     "text": "In June 1979 the Under Secretary of the Army suggested a scientific evaluation committee.",
+     "label": "doc"
+    },
+    {
+     "ref": "davis",
+     "text": "In July 1979 Ruth Davis advised that it review the whole Defense posture, not one project.",
+     "label": "doc"
+    },
+    {
+     "ref": "gale",
+     "text": "The committee under Manfred Gale produced a 94-page report in December 1979.",
+     "label": "doc"
+    },
+    {
+     "ref": "utts",
+     "text": "In 1995 the AIR evaluation carried two reviewers, a statistician and a psychologist.",
+     "label": "doc"
+    },
+    {
+     "ref": "hyman",
+     "text": "Hyman wrote a skeptical evaluation in August 1995. Wikipedia's account says he agreed the effects looked statistically significant but called Utts's conclusion premature.",
+     "label": "rep"
+    }
+   ]
+  }
+ ]
+}

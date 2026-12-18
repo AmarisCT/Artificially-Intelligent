@@ -12,7 +12,7 @@ const clip = (s, n) => (s || "").length > n ? s.slice(0, n - 1).trimEnd() + "…
 const enc = q => btoa(unescape(encodeURIComponent(q))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
 const dec = s => { try { s = s.replace(/-/g, "+").replace(/_/g, "/"); while (s.length % 4) s += "="; return decodeURIComponent(escape(atob(s))); } catch (e) { return ""; } };
 
-const TYPES = { concept: "Concept", question: "Open question", theory: "Theory", source: "Publication", article: "Essay", museum: "Museum room", comparison: "Comparison", contribution: "Visitor contribution", lesson: "Lesson", course: "Course" };
+const TYPES = { concept: "Concept", question: "Open question", theory: "Theory", source: "Publication", article: "Essay", museum: "Museum room", person: "Person (profile)", comparison: "Comparison", contribution: "Visitor contribution", lesson: "Lesson", course: "Course" };
 const EXAMPLES = ["Can intelligence exist without consciousness?", "Can artificial intelligence genuinely understand meaning?", "What makes an experience conscious?", "Can a machine develop self-awareness?", "Is memory necessary for personal identity?", "What distinguishes human cognition from machine learning?", "What would count as evidence of machine consciousness?", "Could consciousness exist independently of a biological brain?"];
 const KIND_LABEL = { editorial: "Editorial link", "verified-metadata": "Verified from publication metadata", preliminary: "Preliminary (automatic)", automatic: "Automatic (from your wording)" };
 
@@ -128,7 +128,7 @@ function ask(q) { q = (q || "").trim(); if (!q) { toast("Type a question first."
 function branch(r) { ask(r.title); }
 function siteNav() {
   const n = $("#site"); n.textContent = "";
-  [["Atlas", ROOT + "research-atlas/"], ["Theory Chamber", ROOT + "theory-chamber/"], ["Unanswered Archive", ROOT + "unanswered-archive/"], ["Observatory", ROOT + "research-observatory/"], ["Museum", ROOT + "museum/"], ["Learning Institute", ROOT + "learning-institute/"], ["Search", SEARCH_URL]].forEach(([t, u]) => n.append(h("a", { href: safeHref(u.startsWith("http") ? u : new URL(u, location.href).href) }, t)));
+  [["Atlas", ROOT + "research-atlas/"], ["Theory Chamber", ROOT + "theory-chamber/"], ["Unanswered Archive", ROOT + "unanswered-archive/"], ["Observatory", ROOT + "research-observatory/"], ["Museum", ROOT + "museum/"], ["Behind the Redactions", ROOT + "behind-the-redactions/"], ["Learning Institute", ROOT + "learning-institute/"], ["Search", SEARCH_URL]].forEach(([t, u]) => n.append(h("a", { href: safeHref(u.startsWith("http") ? u : new URL(u, location.href).href) }, t)));
   [["Inquiry Engine", "#entrance", /^#(entrance|q-.*)?$/.test(location.hash) || !location.hash], ["Index", "#index", location.hash === "#index"], ["Journal", "#journal", location.hash === "#journal"], ["How it works", "#how", location.hash === "#how"]].forEach(([t, u, cur]) => n.append(h("a", { href: u, "aria-current": cur ? "page" : null }, t)));
 }
 
@@ -374,12 +374,12 @@ const SHAPE = {
   tri: () => sv("path", { d: "M0,-13 L13,10 L-13,10Z", class: "sh" }),
   ring: () => sv("circle", { r: 11, class: "sh", "stroke-dasharray": "3 3" }),
 };
-const NSHAPE = { concept: "circle", question: "diamond", theory: "hex", source: "square", article: "page", museum: "tri", comparison: "hex", contribution: "ring" };
-const ORDER = ["concept", "question", "theory", "source", "article", "museum", "comparison", "contribution"], RAD = { concept: 120, question: 185, theory: 190, source: 215, article: 225, museum: 225, comparison: 215, contribution: 235 };
+const NSHAPE = { concept: "circle", question: "diamond", theory: "hex", source: "square", article: "page", museum: "tri", person: "ring", comparison: "hex", contribution: "ring" };
+const ORDER = ["concept", "question", "theory", "source", "article", "museum", "person", "comparison", "contribution"], RAD = { concept: 120, question: 185, theory: 190, source: 215, article: 225, museum: 225, person: 225, comparison: 215, contribution: 235 };
 function mapInit() {
   const g = ENG.graphFor(INQ); MAP = { nodes: new Map(), edges: g.edges.map(e => Object.assign({}, e)), sel: null, hist: [], view: { x: 0, y: 0, k: 1 } };
   const groups = {}; g.nodes.forEach(n => { if (n.id === "ask") MAP.nodes.set("ask", Object.assign({ x: 0, y: 0, a: 0, r: 0 }, n)); else (groups[n.type] = groups[n.type] || []).push(n); });
-  const RANK = { ask: 0, concept: 1, question: 1, theory: 2, comparison: 3, source: 3, article: 3, museum: 3 };
+  const RANK = { ask: 0, concept: 1, question: 1, theory: 2, comparison: 3, source: 3, article: 3, museum: 3, person: 3 };
   MAP.all = false;
   const present = ORDER.filter(t => groups[t]), total = Math.max(1, g.nodes.length - 1), gap = 16, avail = 360 - gap * present.length;
   let spans = present.map(t => Math.max(groups[t].length > 1 ? 44 : 26, avail * groups[t].length / total)); const sum = spans.reduce((a, b) => a + b, 0); spans = spans.map(s => s * avail / sum);
@@ -405,7 +405,7 @@ function mapExpand(id) {
 }
 function edgesFor(id) { return MAP.edges.filter(e => e.a === id || e.b === id); }
 function mapLegend() {
-  return h("div", { class: "legend", id: "maplegend" }, ["concept", "question", "theory", "source", "article", "museum", "contribution"].filter(t => t !== "contribution" || MAP.nodes.size && [...MAP.nodes.values()].some(n => n.type === "contribution")).map(t => h("span", null, (() => { const s = sv("svg", { width: 24, height: 24, viewBox: "-16 -16 32 32", "aria-hidden": "true", class: "nd " + t }); s.append(SHAPE[NSHAPE[t]]()); return s; })(), TYPES[t])),
+  return h("div", { class: "legend", id: "maplegend" }, ["concept", "question", "theory", "source", "article", "museum", "person", "contribution"].filter(t => t !== "contribution" || MAP.nodes.size && [...MAP.nodes.values()].some(n => n.type === "contribution")).map(t => h("span", null, (() => { const s = sv("svg", { width: 24, height: 24, viewBox: "-16 -16 32 32", "aria-hidden": "true", class: "nd " + t }); s.append(SHAPE[NSHAPE[t]]()); return s; })(), TYPES[t])),
     h("span", null, sv("svg", { width: 34, height: 10, "aria-hidden": "true" }, sv("line", { x1: 0, y1: 5, x2: 34, y2: 5, class: "ed" })), "Editorial link"), h("span", null, sv("svg", { width: 34, height: 10, "aria-hidden": "true" }, sv("line", { x1: 0, y1: 5, x2: 34, y2: 5, class: "ed auto" })), "Automatic or preliminary"));
 }
 function mapTab() {

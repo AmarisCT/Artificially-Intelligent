@@ -5,17 +5,18 @@
   "question": 25,
   "theory": 6,
   "comparison": 3,
-  "source": 32,
+  "source": 49,
   "museum": 7,
-  "article": 3,
+  "article": 4,
   "course": 2,
-  "lesson": 16
+  "lesson": 16,
+  "person": 23
  },
  "adapters": [
   {
    "name": "Published essays",
    "active": true,
-   "records": 3,
+   "records": 4,
    "note": "Indexed"
   },
   {
@@ -39,13 +40,19 @@
   {
    "name": "Publications (Archive, Theory Chamber, Observatory)",
    "active": true,
-   "records": 32,
+   "records": 49,
    "note": "Indexed"
   },
   {
    "name": "Museum of Human Memory rooms",
    "active": true,
    "records": 7,
+   "note": "Indexed"
+  },
+  {
+   "name": "Behind the Redactions (declassified documents; people profiles)",
+   "active": true,
+   "records": 23,
    "note": "Indexed"
   },
   {
